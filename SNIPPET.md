@@ -1,6 +1,6 @@
 # Console snippets
 
-Replace `<APP>` with your deployed Vercel host (e.g. `pdp-nano-assistant.vercel.app`).
+Replace `pdp-nano-assistant.vercel.app` with your deployed Vercel host (e.g. `pdp-nano-assistant.vercel.app`).
 Paste **one** of these into the Chrome DevTools Console while on the Koctas PDP.
 
 Which one to ship is decided by the target page's Content-Security-Policy — test on the
@@ -13,7 +13,7 @@ real Koctas page and submit the one that works there (see order of preference be
 Works when the page's CSP `script-src` allows your host (or has no CSP).
 
 ```js
-(()=>{const s=document.createElement('script');s.src='https://<APP>/pdp-assistant.js?v='+Date.now();s.onerror=()=>console.warn('[pdp-nano] script blocked — try the fetch() snippet');document.head.appendChild(s);})();
+(()=>{const s=document.createElement('script');s.src='https://pdp-nano-assistant.vercel.app/pdp-assistant.js?v='+Date.now();s.onerror=()=>console.warn('[pdp-nano] script blocked — try the fetch() snippet');document.head.appendChild(s);})();
 ```
 
 ## 2) Fallback — `fetch()` + eval (when script-src is strict)
@@ -21,7 +21,7 @@ Works when the page's CSP `script-src` allows your host (or has no CSP).
 Works when `connect-src` allows your host. Runs the code in the page context.
 
 ```js
-fetch('https://<APP>/pdp-assistant.js').then(r=>r.text()).then(c=>(0,eval)(c)).catch(e=>console.warn('[pdp-nano] fetch blocked',e));
+fetch('https://pdp-nano-assistant.vercel.app/pdp-assistant.js').then(r=>r.text()).then(c=>(0,eval)(c)).catch(e=>console.warn('[pdp-nano] fetch blocked',e));
 ```
 
 ## 3) Last resort — self-contained paste (CSP-proof)
